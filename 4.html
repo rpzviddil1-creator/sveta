@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Перший день в ІТ</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #0f172a, #111827);
+    color: white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.card {
+    width: 480px;
+    padding: 25px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.07);
+    text-align:center;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin: 6px 0;
+    border: none;
+    border-radius: 10px;
+    background: #3b82f6;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2563eb;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h2>🎮 Перший день в ІТ</h2>
+<div id="game"></div>
+</div>
+
+<script>
+
+let score = 0;
+let level = 0;
+
+const game = document.getElementById("game");
+
+const data = [
+["Що робить програміст?", ["Пише код",1], ["Ремонтує кабелі",0], ["Грає в ігри",0]],
+["Помилка в програмі?", ["Шукає баг",1], ["Ігнорує",0], ["Видаляє все",0]],
+["Система повільна?", ["Оптимізує",1], ["Вимикає ПК",0], ["Ігнорує",0]],
+["База даних не працює?", ["Перевіряє запити",1], ["Перезавантажує монітор",0], ["Грає",0]],
+["Користувач має проблему?", ["Допомагає",1], ["Ігнорує",0], ["Блокує",0]]
+];
+
+function next(){
+
+    if(level >= data.length){
+        finish();
+        return;
+    }
+
+    let q = data[level];
+
+    game.innerHTML = `
+    <h3>Рівень ${level+1}</h3>
+    <p>${q[0]}</p>
+    `;
+
+    q[1].forEach(a=>{
+        let btn = document.createElement("button");
+        btn.innerText = a[0];
+        btn.onclick = ()=>answer(a[1]);
+        game.appendChild(btn);
+    });
+}
+
+function answer(points){
+    if(points === 1){
+        score += 2;
+    }
+
+    level++;
+    next();
+}
+
+function finish(){
+
+    let result =
+    score >= 8 ? "💻 Програміст" :
+    score >= 5 ? "⚙️ Системний адміністратор" :
+    "🌐 Мережі";
+
+    game.innerHTML = `
+    <h2>🎉 Результат</h2>
+    <p>⭐ ${score}</p>
+    <h3>${result}</h3>
+    <button onclick="location.reload()">Ще раз</button>
+    `;
+}
+
+next();
+
+</script>
+
+</body>
+</html>
